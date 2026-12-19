@@ -56,10 +56,12 @@
   /* The kit's own thumb: the control hairline at rest (ui-kit 0.39). */
   --scroll: var(--slc-edge-hairline);
   --cy: #2ee6c0;
+  --sl-accent-depth: #58A6FF;
   /* Accent tint for rows, chips, edges and the glow, mixed at 2-50% over
      the ground. Each theme tints with its own accent. */
   --tint: var(--cy);
   --glow: color-mix(in srgb, var(--cy) 6%, transparent);
+  --glow-depth: color-mix(in srgb, var(--sl-accent-depth) 5%, transparent);
   --glass-bg-top: color-mix(in srgb, var(--sl-bg-surface) 55%, transparent);
   --glass-bg-bot: color-mix(in srgb, var(--sl-bg-canvas) 55%, transparent);
   --glass-border: color-mix(in srgb, var(--cy) 14%, transparent);
@@ -141,9 +143,11 @@
   --sl-shadow-inset: inset 0 1px 2px rgba(0,0,0,0.06);
 
   --cy: #0e9c84;
+  --sl-accent-depth: #1D63D8;
   /* The dot grid at 5% of the ink: the subtle line (9%) is busy on paper. */
   --grid: color-mix(in srgb, var(--txt) 5%, transparent);
   --glow: color-mix(in srgb, var(--cy) 5%, transparent);
+  --glow-depth: color-mix(in srgb, var(--sl-accent-depth) 4%, transparent);
   --glass-bg-top: color-mix(in srgb, var(--sl-bg-surface-raised) 66%, transparent);
   --glass-bg-bot: color-mix(in srgb, var(--sl-bg-canvas) 66%, transparent);
   --glass-border: color-mix(in srgb, var(--cy) 22%, transparent);
@@ -187,6 +191,7 @@
    (--slc-depth-*), which are composed from the rungs mapped here. */
 :root {
   --slc-accent:         var(--cy);
+  --slc-accent-depth:   var(--sl-accent-depth);
   /* Hover and press step AWAY from the label, as the kit's danger tone
      does: the sign is read from the fill's lightness (a fill above oklch L
      0.61 carries the dark label, so it steps lighter; below, darker). Both
@@ -251,8 +256,9 @@ body {
   overflow: hidden;
   background-image:
     radial-gradient(110% 80% at 78% -5%, var(--glow), transparent 55%),
+    radial-gradient(95% 75% at 18% 108%, var(--glow-depth), transparent 58%),
     radial-gradient(circle, var(--grid) 1.5px, transparent 1.5px);
-  background-size: auto, 24px 24px;
+  background-size: auto, auto, 24px 24px;
 }
 
 /* zoom scales the whole UI (incl. px sizes); height is divided back so the

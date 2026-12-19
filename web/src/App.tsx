@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { mountArt } from "@sondalab/ui-kit/art.js";
 import { NAV_GROUPS } from "./nav.js";
 import { useResizableWidth } from "./useResizableWidth.js";
 import { InstructionsPage } from "./pages/InstructionsPage.js";
@@ -57,6 +58,7 @@ function useAppPrefs() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.setAttribute("data-sl-theme", theme);
     localStorage.setItem("ui-theme", theme);
   }, [theme]);
   useEffect(() => {
@@ -80,6 +82,11 @@ export function App() {
   const rail = useResizableWidth({
     storageKey: "rail-w", min: 240, max: 720, initial: 320, invert: true,
   });
+
+  useEffect(() => {
+    const handle = mountArt(document);
+    return () => handle.stop();
+  }, []);
 
   return (
     <div
@@ -137,7 +144,7 @@ export function App() {
       <div className="sl-resizer" role="separator" aria-orientation="vertical"
            aria-label="Resize navigation" {...nav.handlers} />
 
-      <section className="canvas">
+      <section className="canvas sl-art-wash sl-art-wash--mist sl-art-wash--subtle" data-sl-art-seed="introspect-canvas">
         <div className="l">{active}</div>
         {renderPage(active)}
       </section>
