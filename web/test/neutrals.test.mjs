@@ -60,4 +60,12 @@ for (const theme of ["dark", "light"]) {
       assert.equal(BLOCKS[theme].get(token), value, `${theme} ${token} (${role})`);
     }
   });
+
+  test(`theme.css ${theme} Solaris depth equals neutrals.json products.introspect.depth.${theme}`, () => {
+    assert.equal(
+      BLOCKS[theme].get("--sl-accent-depth"),
+      neutrals.depth[theme],
+      `${theme} --sl-accent-depth`,
+    );
+  });
 }
